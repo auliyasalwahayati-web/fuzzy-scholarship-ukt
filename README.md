@@ -1,97 +1,141 @@
 
-# Fuzzy Scholarship UKT Selection System
+# Sistem Seleksi Beasiswa UKT Menggunakan Fuzzy Logic
 
-## Project Description
+## Deskripsi Proyek
 
-A decision support system for selecting
-scholarship recipients using Fuzzy Logic
-with the Mamdani inference method.
+Proyek ini merupakan sistem pendukung keputusan untuk
+menyeleksi penerima beasiswa Uang Kuliah Tunggal (UKT)
+menggunakan metode Fuzzy Logic dengan inferensi Mamdani.
 
-The system evaluates 50 applicants based on:
+Sistem mengevaluasi 50 calon penerima beasiswa berdasarkan
+dua atribut, yaitu:
 
-1. Academic performance (IPK)
-2. Parents' monthly income
+1. Prestasi akademik (IPK).
+2. Penghasilan orang tua per bulan.
 
-The system generates a ranking and selects
-the 10 most eligible scholarship applicants.
+Berdasarkan kedua atribut tersebut, sistem menghasilkan
+skor kelayakan setiap calon penerima beasiswa, kemudian
+mengurutkannya dan memilih 10 kandidat terbaik.
 
-## Fuzzy Method
+## Metode Fuzzy
 
-- Fuzzification
-- Mamdani Inference
-- AND Operator: MIN
-- Implication: MIN
-- Aggregation: MAX
-- Defuzzification: Centroid
+Sistem menggunakan tahapan Fuzzy Mamdani sebagai berikut:
 
-## Linguistic Variables
+- Fuzzifikasi: mengubah nilai input menjadi derajat keanggotaan fuzzy.
+- Inferensi Mamdani: menerapkan aturan IF–THEN.
+- Operator AND: MIN.
+- Implikasi: MIN.
+- Agregasi: MAX.
+- Defuzzifikasi: metode Centroid untuk menghasilkan skor kelayakan.
 
-### IPK
+## Variabel Linguistik
+
+### 1. IPK
+
+Variabel IPK memiliki tiga himpunan linguistik:
+
 - Rendah
 - Sedang
 - Tinggi
 
-### Penghasilan Orang Tua
+### 2. Penghasilan Orang Tua
+
+Variabel penghasilan orang tua memiliki tiga himpunan
+linguistik:
+
 - Rendah
 - Sedang
 - Tinggi
 
-### Output Kelayakan
+### 3. Output Kelayakan Beasiswa
+
+Output sistem berupa skor kelayakan dengan lima
+himpunan linguistik:
+
 - Sangat Rendah
 - Rendah
 - Sedang
 - Tinggi
 - Sangat Tinggi
 
-## Technologies
+## Teknologi yang Digunakan
 
-- Python
-- Pandas
-- NumPy
-- OpenPyXL
-- Matplotlib
+- Python: bahasa pemrograman utama.
+- Pandas: membaca dan mengolah data.
+- NumPy: perhitungan numerik.
+- OpenPyXL: membaca dan menulis file Excel.
+- Matplotlib: membuat grafik fungsi keanggotaan.
 
-## Project Structure
+Proses fuzzifikasi, inferensi, dan defuzzifikasi
+diimplementasikan secara mandiri tanpa menggunakan
+library Fuzzy Systems siap pakai.
+
+## Struktur Proyek
 
 ```text
 fuzzy-scholarship-ukt/
 ├── data/
+│   └── beasiswa_ukt.xlsx
 ├── src/
+│   ├── main.py
+│   ├── membership.py
+│   ├── inference.py
+│   ├── defuzzification.py
+│   └── ranking.py
 ├── output/
+│   └── peringkat.xlsx
 ├── docs/
+│   └── grafik/
 ├── README.md
 ├── requirements.txt
 └── .gitignore
 ```
 
-## Installation
+## Instalasi
 
-Install dependencies:
+Pastikan Python sudah terinstal di komputer.
+
+Instal seluruh library yang dibutuhkan dengan perintah:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run Program
+## Cara Menjalankan Program
+
+Jalankan program utama melalui terminal pada
+direktori project dengan perintah:
 
 ```bash
 python src/main.py
 ```
 
-## Output
+## Output Program
 
-The program generates:
+Program menghasilkan:
 
-- Top 10 scholarship applicants
-- Complete applicant ranking
-- Membership function graphs
+1. Peringkat 10 calon penerima beasiswa terbaik.
+2. File Excel `peringkat.xlsx`.
+3. Peringkat seluruh calon penerima beasiswa.
+4. Grafik fungsi keanggotaan variabel IPK.
+5. Grafik fungsi keanggotaan variabel penghasilan.
+6. Grafik fungsi keanggotaan output kelayakan.
 
-## Authors
+Hasil peringkat diurutkan berdasarkan skor kelayakan
+tertinggi.
 
-- Member 1
-- Member 2
-- Member 3
-- Member 4
+Apabila terdapat skor kelayakan yang sama, prioritas
+pemilihan ditentukan berdasarkan:
 
-S1 Data Science
+1. Penghasilan orang tua lebih rendah.
+2. IPK lebih tinggi.
+
+## Anggota Kelompok
+
+1. Auliya Salwa Hayati - 108102530004
+2. Nur Akhadia  - NIM
+3. Putri Aliani - NIM
+4. Hanifah Hendyana - NIM
+
+Program Studi S1 Data Science
 Semester Ganjil 2026/2027
