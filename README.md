@@ -133,9 +133,9 @@ pemilihan ditentukan berdasarkan:
 ## Anggota Kelompok
 
 1. Auliya Salwa Hayati - 108102530004
-2. Nur Akhadia  - NIM
-3. Putri Aliani - NIM
-4. Hanifah Hendyana - NIM
+2. Nur Akhadia Ramadhani  - 108102500033
+3. Putri Aliani Susanto - 108102500040
+4. Hanifah Hendyana - 108102500031
 
 Program Studi S1 Data Science
 Semester Ganjil 2026/2027
